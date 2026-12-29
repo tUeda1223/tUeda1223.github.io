@@ -1,839 +1,89 @@
-<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>私の音楽遍歴</title><style>
-/* cspell:disable-file */
-/* webkit printing magic: print all background colors */
-html {
-	-webkit-print-color-adjust: exact;
-}
-* {
-	box-sizing: border-box;
-	-webkit-print-color-adjust: exact;
-}
-
-html,
-body {
-	margin: 0;
-	padding: 0;
-}
-@media only screen {
-	body {
-		margin: 2em auto;
-		max-width: 900px;
-		color: rgb(55, 53, 47);
-	}
-}
-
-body {
-	line-height: 1.5;
-	white-space: normal;
-}
-
-a,
-a.visited {
-	color: inherit;
-	text-decoration: underline;
-}
-
-.pdf-relative-link-path {
-	font-size: 80%;
-	color: #444;
-}
-
-h1,
-h2,
-h3 {
-	letter-spacing: -0.01em;
-	line-height: 1.2;
-	font-weight: 600;
-	margin-bottom: 0;
-}
-
-/* Override strong tags inside headings to maintain consistent weight */
-h1 strong,
-h2 strong,
-h3 strong {
-	font-weight: 600;
-}
-
-.page-title {
-	font-size: 2.5rem;
-	font-weight: 700;
-	margin-top: 0;
-	margin-bottom: 0.75em;
-}
-
-h1 {
-	font-size: 1.875rem;
-	margin-top: 1.875rem;
-}
-
-h2 {
-	font-size: 1.5rem;
-	margin-top: 1.5rem;
-}
-
-h3 {
-	font-size: 1.25rem;
-	margin-top: 1.25rem;
-}
-
-.source {
-	border: 1px solid #ddd;
-	border-radius: 3px;
-	padding: 1.5em;
-	word-break: break-all;
-}
-
-.callout {
-	border-radius: 10px;
-	padding: 1rem;
-	/* Paint a complete callout box on every PDF page fragment. */
-	-webkit-box-decoration-break: clone;
-	box-decoration-break: clone;
-}
-
-/* For default-background callouts, render the border outline. */
-.callout.block-color-default_background {
-	border: 1px solid rgba(55, 53, 47, 0.09);
-}
-
-figure {
-	margin: 1.25em 0;
-	page-break-inside: avoid;
-}
-
-/*
- * Toggles and callouts hold arbitrary content, so they can easily be taller
- * than a page. They must stay breakable: avoiding breaks inside them makes
- * Chromium push the whole block onto the next page, which leaves the previous
- * page mostly empty before every long toggle.
- */
-details,
-aside {
-	margin: 1.25em 0;
-}
-
-/* Keep a toggle's title on the same page as the start of its content. */
-summary {
-	page-break-after: avoid;
-	break-after: avoid;
-}
-
-/*
- * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
- * <summary>. Without this reset, the heading's margin-top pushes it below the
- * ::marker (▼), so the triangle and the title appear on separate lines.
- */
-summary h1,
-summary h2,
-summary h3,
-summary h4 {
-	margin-top: 0;
-}
-
-figcaption {
-	opacity: 0.5;
-	font-size: 85%;
-	margin-top: 0.5em;
-}
-
-mark {
-	background-color: transparent;
-}
-
-.indented {
-	padding-left: 1.5em;
-}
-
-hr {
-	background: transparent;
-	display: block;
-	width: 100%;
-	height: 1px;
-	visibility: visible;
-	border: none;
-	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
-}
-
-img {
-	max-width: 100%;
-}
-
-@media only print {
-	img {
-		max-height: 100vh;
-		object-fit: contain;
-	}
-
-	table.collection-content {
-		width: 100%;
-		table-layout: fixed;
-	}
-
-	table.collection-content th,
-	table.collection-content td {
-		overflow-wrap: anywhere;
-	}
-
-	table.collection-content td > .user,
-	table.collection-content td > time {
-		white-space: pre-wrap;
-	}
-}
-
-@page {
-	margin: 1in;
-}
-
-.collection-content-wrapper {
-	overflow-x: auto;
-}
-
-@media only print {
-	.collection-content-wrapper {
-		overflow-x: visible;
-	}
-}
-
-.collection-content {
-	font-size: 0.875rem;
-}
-
-.collection-content td {
-	white-space: pre-wrap;
-	word-break: break-word;
-}
-
-.column-list {
-	display: flex;
-	gap: 46px;
-}
-
-.column {
-	min-width: 0;
-	overflow: hidden;
-}
-
-.column > *:first-child {
-	margin-top: 0;
-}
-
-.table_of_contents-item {
-	display: block;
-	font-size: 0.875rem;
-	line-height: 1.3;
-	padding-inline: 0.125rem;
-	padding-block: 0.375rem;
-}
-
-.table_of_contents-indent-1 {
-	margin-left: 1.5rem;
-}
-
-.table_of_contents-indent-2 {
-	margin-left: 3rem;
-}
-
-.table_of_contents-indent-3 {
-	margin-left: 4.5rem;
-}
-
-.table_of_contents-link {
-	text-decoration: none;
-	opacity: 0.7;
-	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
-}
-
-table,
-th,
-td {
-	border: 1px solid rgba(55, 53, 47, 0.09);
-}
-
-table {
-	border-collapse: collapse;
-	border-left: none;
-	border-right: none;
-}
-
-th,
-td {
-	font-weight: normal;
-	padding: 0.25em 0.5em;
-	line-height: 1.5;
-	min-height: 1.5em;
-	text-align: left;
-}
-
-th {
-	color: rgba(55, 53, 47, 0.6);
-}
-
-ol,
-ul {
-	margin: 0;
-	margin-block-start: 0.6em;
-	margin-block-end: 0.6em;
-}
-
-li > ol:first-child,
-li > ul:first-child {
-	margin-block-start: 0.6em;
-}
-
-ul > li {
-	list-style: disc;
-}
-
-ul.to-do-list {
-	padding-inline-start: 0;
-}
-
-ul.to-do-list > li {
-	list-style: none;
-}
-
-.to-do-children-checked {
-	text-decoration: line-through;
-	opacity: 0.375;
-}
-
-ul.toggle > li {
-	list-style: none;
-}
-
-ul {
-	padding-inline-start: 1.7em;
-}
-
-ul > li {
-	padding-left: 0.1em;
-}
-
-ol {
-	padding-inline-start: 1.6em;
-}
-
-ol.numbered-list.numbered-list-digits-2 {
-	padding-inline-start: 2em;
-}
-
-ol.numbered-list.numbered-list-digits-3plus {
-	padding-inline-start: 2.4em;
-}
-
-ol > li {
-	padding-left: 0.2em;
-}
-
-.mono ol {
-	padding-inline-start: 2em;
-}
-
-.mono ol > li {
-	text-indent: -0.4em;
-}
-
-.toggle {
-	padding-inline-start: 0em;
-	list-style-type: none;
-}
-
-/* Indent toggle children */
-.toggle > li > details {
-	padding-left: 1.7em;
-}
-
-.toggle > li > details > summary {
-	margin-left: -1.1em;
-}
-
-.selected-value {
-	display: inline-block;
-	padding: 0 0.5em;
-	background: rgba(206, 205, 202, 0.5);
-	border-radius: 3px;
-	margin-right: 0.5em;
-	margin-top: 0.3em;
-	margin-bottom: 0.3em;
-	white-space: nowrap;
-}
-
-.collection-title {
-	display: inline-block;
-	margin-right: 1em;
-}
-
-.page-description {
-	margin-bottom: 2em;
-}
-
-.simple-table {
-	margin-top: 1em;
-	font-size: 0.875rem;
-	empty-cells: show;
-}
-.simple-table td {
-	height: 29px;
-	min-width: 120px;
-}
-
-.simple-table th {
-	height: 29px;
-	min-width: 120px;
-}
-
-.simple-table-header-color {
-	background: rgb(247, 246, 243);
-	color: black;
-}
-.simple-table-header {
-	font-weight: 500;
-}
-
-time {
-	opacity: 0.5;
-}
-
-.icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	max-width: 1.2em;
-	max-height: 1.2em;
-	text-decoration: none;
-	vertical-align: text-bottom;
-	margin-right: 0.5em;
-}
-
-/*
- * Render emoji icons using a ::before pseudo-element to keep the glyph
- * out of the DOM textContent traversal. This avoids double-rendering icons
- * in callouts and page titles.
- * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
- * flag as a duplicate tag after codegen.
- */
-.icon[data-emoji]::before {
-	content: attr(data-emoji);
-}
-
-img.icon {
-	border-radius: 3px;
-}
-
-.callout img.notion-static-icon {
-	width: 1em;
-	height: 1em;
-}
-
-.callout p {
-	margin: 0;
-}
-
-.callout h1,
-.callout h2,
-.callout h3 {
-	margin: 0 0 0.6rem;
-}
-
-.user-icon {
-	width: 1.5em;
-	height: 1.5em;
-	border-radius: 100%;
-	margin-right: 0.5rem;
-}
-
-.user-icon-inner {
-	font-size: 0.8em;
-}
-
-.text-icon {
-	border: 1px solid #000;
-	text-align: center;
-}
-
-.page-cover-image {
-	display: block;
-	object-fit: cover;
-	width: 100%;
-	max-height: 30vh;
-}
-
-.page-header-icon {
-	font-size: 3rem;
-	margin-bottom: 1rem;
-}
-
-.page-header-icon-with-cover {
-	margin-top: -0.72em;
-	margin-left: 0.07em;
-}
-
-.page-header-icon img {
-	border-radius: 3px;
-}
-
-.link-to-page {
-	margin: 1em 0;
-	padding: 0;
-	border: none;
-	font-weight: 500;
-}
-
-p > .user {
-	opacity: 0.5;
-}
-
-td > .user,
-td > time {
-	white-space: nowrap;
-}
-
-input[type="checkbox"] {
-	margin-right: 0.4em;
-	vertical-align: middle;
-}
-
-p {
-	margin-top: 0.5em;
-	margin-bottom: 0.5em;
-}
-
-.image {
-	border: none;
-	margin: 1.5em 0;
-	padding: 0;
-	border-radius: 0;
-	text-align: center;
-}
-
-.code,
-code {
-	background: rgba(135, 131, 120, 0.15);
-	border-radius: 3px;
-	padding: 0.2em 0.4em;
-	border-radius: 3px;
-	font-size: 85%;
-	tab-size: 2;
-}
-
-code {
-	color: #eb5757;
-}
-
-.code {
-	padding: 1.5em 1em;
-}
-
-.code-wrap {
-	white-space: pre-wrap;
-	word-break: break-all;
-}
-
-.code > code {
-	background: none;
-	padding: 0;
-	font-size: 100%;
-	color: inherit;
-}
-
-blockquote {
-	font-size: 1em;
-	margin: 1em 0;
-	padding-left: 1em;
-	border-left: 3px solid rgb(55, 53, 47);
-}
-
-blockquote.quote-large {
-	font-size: 1.25em;
-}
-
-.bookmark {
-	text-decoration: none;
-	max-height: 8em;
-	padding: 0;
-	display: flex;
-	width: 100%;
-	align-items: stretch;
-}
-
-a.bookmark {
-	max-height: none;
-	overflow: hidden;
-}
-
-.bookmark-title {
-	font-size: 0.85em;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	height: 1.75em;
-	white-space: nowrap;
-}
-
-.bookmark-text {
-	display: flex;
-	flex-direction: column;
-}
-
-.bookmark-info {
-	flex: 4 1 180px;
-	min-width: 0;
-	padding: 12px 14px 14px;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-}
-
-.bookmark-image {
-	width: 33%;
-	flex: 1 1 180px;
-	min-width: 0;
-	/* Let the text set the card height, not the cover's intrinsic size. */
-	contain: size;
-	object-fit: cover;
-	border-radius: 1px;
-}
-
-.bookmark-description {
-	color: rgba(55, 53, 47, 0.6);
-	font-size: 0.75em;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	overflow: hidden;
-	white-space: normal;
-	word-break: normal;
-	overflow-wrap: anywhere;
-}
-
-.bookmark-href {
-	font-size: 0.75em;
-	margin-top: 0.25em;
-}
-
-.bookmark-info > .bookmark-href {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.tab {
-	margin: 1.25em 0;
-	padding-inline: 1rem;
-	border: 1px solid rgba(55, 53, 47, 0.09);
-}
-
-.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
-.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
-.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
-.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
-.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
-.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
-.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
-.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
-.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
-.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
-.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
-.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
-.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
-.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
-.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
-.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
-.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
-.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
-.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
-.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
-.highlight-default {
-	color: rgba(44, 44, 43, 1);
-}
-.highlight-gray {
-	color: rgba(125, 122, 117, 1);
-	fill: rgba(125, 122, 117, 1);
-}
-.highlight-brown {
-	color: rgba(159, 118, 90, 1);
-	fill: rgba(159, 118, 90, 1);
-}
-.highlight-orange {
-	color: rgba(210, 123, 45, 1);
-	fill: rgba(210, 123, 45, 1);
-}
-.highlight-yellow {
-	color: rgba(203, 148, 52, 1);
-	fill: rgba(203, 148, 52, 1);
-}
-.highlight-teal {
-	color: rgba(80, 148, 110, 1);
-	fill: rgba(80, 148, 110, 1);
-}
-.highlight-blue {
-	color: rgba(56, 125, 201, 1);
-	fill: rgba(56, 125, 201, 1);
-}
-.highlight-purple {
-	color: rgba(154, 107, 180, 1);
-	fill: rgba(154, 107, 180, 1);
-}
-.highlight-pink {
-	color: rgba(193, 76, 138, 1);
-	fill: rgba(193, 76, 138, 1);
-}
-.highlight-red {
-	color: rgba(207, 81, 72, 1);
-	fill: rgba(207, 81, 72, 1);
-}
-.highlight-default_background {
-	color: rgba(44, 44, 43, 1);
-}
-.highlight-gray_background {
-	background: rgba(42, 28, 0, 0.07);
-}
-.highlight-brown_background {
-	background: rgba(139, 46, 0, 0.086);
-}
-.highlight-orange_background {
-	background: rgba(224, 101, 1, 0.129);
-}
-.highlight-yellow_background {
-	background: rgba(211, 168, 0, 0.137);
-}
-.highlight-teal_background {
-	background: rgba(0, 100, 45, 0.09);
-}
-.highlight-blue_background {
-	background: rgba(0, 124, 215, 0.094);
-}
-.highlight-purple_background {
-	background: rgba(102, 0, 178, 0.078);
-}
-.highlight-pink_background {
-	background: rgba(197, 0, 93, 0.086);
-}
-.highlight-red_background {
-	background: rgba(223, 22, 0, 0.094);
-}
-.block-color-default {
-	color: inherit;
-	fill: inherit;
-}
-.block-color-gray {
-	color: rgba(125, 122, 117, 1);
-	fill: rgba(125, 122, 117, 1);
-}
-.block-color-brown {
-	color: rgba(159, 118, 90, 1);
-	fill: rgba(159, 118, 90, 1);
-}
-.block-color-orange {
-	color: rgba(210, 123, 45, 1);
-	fill: rgba(210, 123, 45, 1);
-}
-.block-color-yellow {
-	color: rgba(203, 148, 52, 1);
-	fill: rgba(203, 148, 52, 1);
-}
-.block-color-teal {
-	color: rgba(80, 148, 110, 1);
-	fill: rgba(80, 148, 110, 1);
-}
-.block-color-blue {
-	color: rgba(56, 125, 201, 1);
-	fill: rgba(56, 125, 201, 1);
-}
-.block-color-purple {
-	color: rgba(154, 107, 180, 1);
-	fill: rgba(154, 107, 180, 1);
-}
-.block-color-pink {
-	color: rgba(193, 76, 138, 1);
-	fill: rgba(193, 76, 138, 1);
-}
-.block-color-red {
-	color: rgba(207, 81, 72, 1);
-	fill: rgba(207, 81, 72, 1);
-}
-.block-color-default_background {
-	color: inherit;
-	fill: inherit;
-}
-.block-color-gray_background {
-	background: rgba(240, 239, 237, 1);
-}
-.block-color-brown_background {
-	background: rgba(245, 237, 233, 1);
-}
-.block-color-orange_background {
-	background: rgba(251, 235, 222, 1);
-}
-.block-color-yellow_background {
-	background: rgba(249, 243, 220, 1);
-}
-.block-color-teal_background {
-	background: rgba(232, 241, 236, 1);
-}
-.block-color-blue_background {
-	background: rgba(229, 242, 252, 1);
-}
-.block-color-purple_background {
-	background: rgba(243, 235, 249, 1);
-}
-.block-color-pink_background {
-	background: rgba(250, 233, 241, 1);
-}
-.block-color-red_background {
-	background: rgba(252, 233, 231, 1);
-}
-.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
-.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
-.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
-.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
-.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
-.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
-.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
-.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
-.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
-.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
-
-.checkbox {
-	display: inline-flex;
-	vertical-align: text-bottom;
-	width: 16;
-	height: 16;
-	background-size: 16px;
-	margin-left: 2px;
-	margin-right: 5px;
-}
-
-.checkbox-on {
-	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
-}
-
-.checkbox-off {
-	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
-}
-	
-</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>
-/* Reconstructed Notion embeds */
-figure .youtube-embed { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border-radius:8px; }
-figure .youtube-embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-figure:has(.twitter-tweet) { display:flex; justify-content:center; }
-figure .twitter-tweet { max-width:550px !important; width:100%; margin:0 auto !important; }
-@media (max-width:600px) { figure { margin-left:0; margin-right:0; } }
-</style></head>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私の音楽遍歴</title>
+<link rel="stylesheet" media="all" href="https://unpkg.com/ress/dist/ress.min.css" />
+<link rel="stylesheet" media="all" href="css/style.css" />
+<style>
+.music-content p { margin: 1rem 0; }
+.music-content details { margin: 1.25em 0; }
+.music-content summary { cursor: pointer; }
+.music-content summary h2 {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.music-content summary a {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+}
+.music-content .indented { padding-left: 1.5em; }
+.music-content figure { margin: 1.5rem 0; }
+.music-content .youtube-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: 8px; }
+.music-content .youtube-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.music-content figure:has(.twitter-tweet) { display: flex; justify-content: center; }
+.music-content .twitter-tweet { width: 100%; max-width: 550px !important; margin: 0 auto !important; }
+.music-content .bookmark { display: flex; width: 100%; align-items: stretch; overflow: hidden; border: 1px solid #ccc; border-radius: 4px; color: inherit; text-decoration: none; }
+.music-content .bookmark-info { display: flex; flex: 1 1 180px; min-width: 0; flex-direction: column; justify-content: space-between; padding: 1.2rem; }
+.music-content .bookmark-text { display: flex; flex-direction: column; }
+.music-content .bookmark-title { font-weight: 600; }
+.music-content .bookmark-description { margin: 0.5rem 0; color: #666; font-size: 0.9em; }
+.music-content .bookmark-href { overflow-wrap: anywhere; font-size: 0.75em; }
+.music-content .bookmark-image { width: 33%; flex: 0 1 180px; min-width: 0; object-fit: cover; }
+.music-content audio { max-width: 100%; }
+@media (max-width: 600px) {
+  .music-content .bookmark { flex-direction: column; }
+  .music-content .bookmark-image { width: 100%; max-height: 12rem; }
+}
+</style>
+</head>
 <body>
-  <article class="page sans">
+<header>
+    <div class="container">
+        <div class="row">
+            <div class="col span-12">
+                <div class="head">
+                    <h1>Ueda Tetsuya's Page</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col span-12">
+                <nav>
+                    <div id="navi">
+                        <ul>
+                            <li><a href="index.html#About%20me">About me</a></li>
+                            <li><a href="index.html#Publications">Publications</a></li>
+                            <li><a href="music.html">Music</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+<main>
+<div class="container">
+    <div class="row">
+        <div class="col span-8">
+            <article>
     <header>
-      <h1 class="page-title" dir="auto">私の音楽遍歴</h1>
-      <p class="page-description" dir="auto"></p>
+      <h1>私の音楽遍歴</h1>
     </header>
-    <div class="page-body">
-      <p class="" dir="auto">※Youtube・Twitterの投稿を拝借させて頂きます</p>
-      <p class="" dir="auto">こうして振り返ると、公開されてる演奏記録が少ないですね。何処かの人が昔撮った録画があるのはありがたい。</p>
-      <details class="" dir="auto">
+    <div class="music-content">
+      <p dir="auto">※Youtube・Twitterの投稿を拝借させて頂きます</p>
+      <p dir="auto">こうして振り返ると、公開されてる演奏記録が少ないですね。何処かの人が昔撮った録画があるのはありがたい。</p>
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">2010～2016年 (@<a href="https://www.adachigakuen-jh.ed.jp/school/club/brass.html">足立学園吹奏楽部</a>)</h2>
         </summary>
         <div class="indented">
-          <p class="" dir="auto"><strong>野球応援</strong></p>
+          <p dir="auto"><strong>野球応援</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/-LdWcsJOAWo" title="YouTube video player"></iframe></div>
           </figure>
@@ -852,40 +102,40 @@ figure .twitter-tweet { max-width:550px !important; width:100%; margin:0 auto !i
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/fh-wee5ZRf0" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">※本人はでてません</p>
-          <p class="" dir="auto"><strong>2012年 コパカバーナ・銀河鉄道999</strong></p>
+          <p dir="auto">※本人はでてません</p>
+          <p dir="auto"><strong>2012年 コパカバーナ・銀河鉄道999</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/CslkHWyflzQ" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">シンバルを担当してました。約40分間、休憩無しでシンバルを叩き続けるのは大変でした。</p>
-          <p class="" dir="auto"><strong>2013年</strong></p>
+          <p dir="auto">シンバルを担当してました。約40分間、休憩無しでシンバルを叩き続けるのは大変でした。</p>
+          <p dir="auto"><strong>2013年</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/iFiRaRh9z8g?start=210" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">マーチングスネアを担当してました。</p>
-          <p class="" dir="auto"><strong>2013年 ブラジル</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=q2N1azZoE6Q">https://www.youtube.com/watch?v=q2N1azZoE6Q</a></p>
-          <p class="" dir="auto">グロッケン・シロフォン・ボンゴを担当しました。母校で毎年演奏してました。</p>
-          <p class="" dir="auto">今も演奏してるのだろうか…？</p>
-          <p class="" dir="auto"><strong>2014年 風になりたい</strong></p>
+          <p dir="auto">マーチングスネアを担当してました。</p>
+          <p dir="auto"><strong>2013年 ブラジル</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=q2N1azZoE6Q">https://www.youtube.com/watch?v=q2N1azZoE6Q</a></p>
+          <p dir="auto">グロッケン・シロフォン・ボンゴを担当しました。母校で毎年演奏してました。</p>
+          <p dir="auto">今も演奏してるのだろうか…？</p>
+          <p dir="auto"><strong>2014年 風になりたい</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PA5dZGm1r80" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">マーチングスネアを担当しました。</p>
-          <p class="" dir="auto"><strong>2015年 レッツスイング</strong></p>
+          <p dir="auto">マーチングスネアを担当しました。</p>
+          <p dir="auto"><strong>2015年 Let’s Swing!!</strong></p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/dr_taro/status/616178937534648321">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto">ドラムを担当しました｡当日のリハ中に交互にドラムソロをすることが決まり、ドキドキしながらマジかと思いながら演奏してました。</p>
-          <p class="" dir="auto"><strong>2015年 アルセナール</strong></p>
+          <p dir="auto">ドラムを担当しました｡当日のリハ中に交互にドラムソロをすることが決まり、ドキドキしながらマジかと思いながら演奏してました。</p>
+          <p dir="auto"><strong>2015年 アルセナール</strong></p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/adachigakuen_jh/status/647654905017053184">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto">※本人は映ってません。ほぼ毎年演奏してました。</p>
-          <h3 class="" dir="auto">その他思い出深いモノ</h3>
-          <p class="" dir="auto">色々思い出深い一方で、公開できる演奏記録が無いのが悔まれる.</p>
-          <p class="" dir="auto"><strong>打楽器教則本</strong></p>
-          <figure dir="ltr"><a class="bookmark source" href="https://shop.zen-on.co.jp/item/detail/548090/"><div class="bookmark-info">
+          <p dir="auto">※本人は映ってません。ほぼ毎年演奏してました。</p>
+          <h3 dir="auto">その他思い出深いモノ</h3>
+          <p dir="auto">色々思い出深い一方で、公開できる演奏記録が無いのが悔まれる.</p>
+          <p dir="auto"><strong>打楽器教則本</strong></p>
+          <figure dir="ltr"><a class="bookmark" href="https://shop.zen-on.co.jp/item/detail/548090/"><div class="bookmark-info">
               <div class="bookmark-text">
                 <div class="bookmark-title">
 打楽器教則本｜全音オンラインショップ ｜ 全音楽譜出版社</div>
@@ -894,8 +144,8 @@ figure .twitter-tweet { max-width:550px !important; width:100%; margin:0 auto !i
               </div>
               <div class="bookmark-href"><img class="icon bookmark-icon" src="https://shop.zen-on.co.jp/files/pv/1/favicon.ico"/>https://shop.zen-on.co.jp/item/detail/548090/</div>
             </div><img class="bookmark-image" src="https://shop.zen-on.co.jp/files/co/item/548090-01.jpg"/></a></figure>
-          <p class="" dir="auto"><strong>鍵盤打楽器ベーシック・メソッド</strong></p>
-          <figure dir="ltr"><a class="bookmark source" href="https://hcomusic.com/?pid=7657105"><div class="bookmark-info">
+          <p dir="auto"><strong>鍵盤打楽器ベーシック・メソッド</strong></p>
+          <figure dir="ltr"><a class="bookmark" href="https://hcomusic.com/?pid=7657105"><div class="bookmark-info">
               <div class="bookmark-text">
                 <div class="bookmark-title">
 鍵盤打楽器ベーシック・メソッド（CD付）　/　中川佳子・大久保宙 - HCO MUSIC NET SHOP</div>
@@ -905,108 +155,108 @@ figure .twitter-tweet { max-width:550px !important; width:100%; margin:0 auto !i
               <div class="bookmark-href">
 https://hcomusic.com/?pid=7657105</div>
             </div><img class="bookmark-image" src="https://img10.shop-pro.jp/PA01049/500/product/7657105.jpg"/></a></figure>
-          <p class="" dir="auto">どちらも、打楽器をやるにあたってのバイブルでした。</p>
-          <p class="" dir="auto"><strong>トルコ行進曲</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=0cmNiOACf5c">https://www.youtube.com/watch?v=0cmNiOACf5c</a></p>
-          <p class="" dir="auto">部活での練習曲とは別に、当時はピアノ譜を拝借して2人連弾で練習してました。</p>
-          <p class="" dir="auto"><strong>熊ん蜂の飛行</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=PdcGTT7x9q8">https://www.youtube.com/watch?v=PdcGTT7x9q8</a></p>
-          <p class="" dir="auto">当時の録音が残ってた😄</p>
+          <p dir="auto">どちらも、打楽器をやるにあたってのバイブルでした。</p>
+          <p dir="auto"><strong>トルコ行進曲</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=0cmNiOACf5c">https://www.youtube.com/watch?v=0cmNiOACf5c</a></p>
+          <p dir="auto">部活での練習曲とは別に、当時はピアノ譜を拝借して2人連弾で練習してました。</p>
+          <p dir="auto"><strong>熊ん蜂の飛行</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=PdcGTT7x9q8">https://www.youtube.com/watch?v=PdcGTT7x9q8</a></p>
+          <p dir="auto">当時の録音が残ってた😄</p>
           <figure dir="ltr">
             <audio controls preload="metadata" src="kumanbati.mp3">
               <a href="kumanbati.mp3">attachment:a3879bff-421b-4e1d-9f62-6718fa06ba28:kumanbati.mp3</a>
             </audio>
           </figure>
-          <p class="" dir="auto"><strong>もののけ姫セレクション</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=k_KxdbONBnM">https://www.youtube.com/watch?v=k_KxdbONBnM</a></p>
-          <p class="" dir="auto">グロッケンを担当しました.</p>
-          <p class="" dir="auto"><strong>サンバフィエスタ </strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=jzjnLkR2qYE">https://www.youtube.com/watch?v=jzjnLkR2qYE</a></p>
-          <p class="" dir="auto">中学1年の冬の時にティコティコの鍵盤を託されました.</p>
-          <p class="" dir="auto">この時ぐらいから、この部の鍵盤隊の実権を握ろうと思いました.</p>
-          <p class="" dir="auto"><strong>Over the SEA</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=R2xE82Hgo84">https://www.youtube.com/watch?v=R2xE82Hgo84</a></p>
-          <p class="" dir="auto">入部したての生徒向けの曲として演奏したし、マーチング楽器を使った曲としても思い出深い.</p>
-          <p class="" dir="auto"><strong>情熱大陸</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=iHtSMS_RZk0">https://www.youtube.com/watch?v=iHtSMS_RZk0</a></p>
-          <p class="" dir="auto"><strong>テキーラ</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=V4kE6IGDQx0">https://www.youtube.com/watch?v=V4kE6IGDQx0</a></p>
-          <p class="" dir="auto"><strong>負けないで</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=C5ZcLL00_Ic">https://www.youtube.com/watch?v=C5ZcLL00_Ic</a></p>
-          <p class="" dir="auto"><strong>学園天国</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=3sdj7DTp2gg">https://www.youtube.com/watch?v=3sdj7DTp2gg</a></p>
-          <p class="" dir="auto"><strong>Soaring!</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=tvnEKeuqt9A">https://www.youtube.com/watch?v=tvnEKeuqt9A</a></p>
-          <p class="" dir="auto">サッシン担当してる隣で鍵盤いいなーと見てた思い出.</p>
-          <p class="" dir="auto"><strong>薔薇の謝肉祭</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=7AA1HccfTik">https://www.youtube.com/watch?v=7AA1HccfTik</a></p>
-          <p class="" dir="auto">ティンパニーを担当してた記憶があります.</p>
-          <p class="" dir="auto"><strong>アパラチアン序曲</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=2IYDnufC9Vc">https://www.youtube.com/watch?v=2IYDnufC9Vc</a></p>
-          <p class="" dir="auto">ティンパニーをしてたような…</p>
-          <p class="" dir="auto"><strong>銀河鉄道999</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=XxrSa4HiJMY">https://www.youtube.com/watch?v=XxrSa4HiJMY</a></p>
-          <p class="" dir="auto">この曲で初めてドラムを任せてもらいました。</p>
-          <p class="" dir="auto"><strong>Let’s Swing!!</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=pKFXFu8st9">https://www.youtube.com/watch?v=pKFXFu8st9</a></p>
-          <p class="" dir="auto">この曲は毎年1回は弾いてた覚えがありますが、元となるスウィングガールズの映画は見てないな…</p>
-          <p class="" dir="auto"><strong>センチュリア</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=9AWS8IcJPvE">https://www.youtube.com/watch?v=9AWS8IcJPvE</a></p>
-          <p class="" dir="auto"><strong>日本愛唱歌集</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=NdV7V4BI51A">https://www.youtube.com/watch?v=NdV7V4BI51A</a></p>
-          <p class="" dir="auto">老人ホームで演奏する際、ほぼ毎回演奏しました。</p>
-          <p class="" dir="auto"><strong>ウィーアー</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=I8vAKt3Dfzk">https://www.youtube.com/watch?v=I8vAKt3Dfzk</a></p>
-          <p class="" dir="auto">16年前から残ってる音源. 頭から良いですよね.</p>
-          <p class="" dir="auto"><strong>ありがとう</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=Oa8dPF-CZJQ">https://www.youtube.com/watch?v=Oa8dPF-CZJQ</a></p>
-          <p class="" dir="auto">卒業式で中学・高校それぞれの卒業式で(多分)10回は演奏したので、自分の卒業式の時に聴いても感極まることはなかった.</p>
-          <p class="" dir="auto"><strong>風の舞</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=pmO9oeiRYI8">https://www.youtube.com/watch?v=pmO9oeiRYI8</a></p>
-          <p class="" dir="auto">クラベスとシンバル系だったかな…</p>
-          <p class="" dir="auto"><strong>花回廊-風龍</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=extynB1LIjQ">https://www.youtube.com/watch?v=extynB1LIjQ</a></p>
-          <p class="" dir="auto">部費でマリンバを買わせて頂き、初めて4本マレットで演奏した曲です.</p>
-          <p class="" dir="auto"><strong>アヴェ・マリア</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=BfBPEXp0l20">https://www.youtube.com/watch?v=BfBPEXp0l20</a></p>
-          <p class="" dir="auto"><strong>コパカバーナ</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=INSzndf1kEA">https://www.youtube.com/watch?v=INSzndf1kEA</a></p>
-          <p class="" dir="auto"><strong>カルメン・ファンタジー</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=sx7s46ICFSw">https://www.youtube.com/watch?v=sx7s46ICFSw</a></p>
-          <p class="" dir="auto">シロフォンソロを担当しました。</p>
-          <p class="" dir="auto"><strong>Burn/DeepPurple</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=3JqLoqMokeM">https://www.youtube.com/watch?v=3JqLoqMokeM</a></p>
-          <p class="" dir="auto">ドラムで暴れさせてもらいました</p>
-          <p class="" dir="auto"><strong>ルパン三世のテーマ’80</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=wZfkUkbsfaQ">https://www.youtube.com/watch?v=wZfkUkbsfaQ</a></p>
-          <p class="" dir="auto">Vibraphoneを担当しました。演奏会の尺の都合でまさかの中盤のソロがスキップに。Aメロ2回目にアドリブソロを振ってもらったが、全然音が響かず受けが良くなかった苦い思い出がある（その時はBメロを男前に熱唱する部員がいたのでそれはそれでよかったのだが）</p>
-          <p class="" dir="auto">→ その時のソロの動きは最近別の演奏会でのソロの土台になってる. 役に立ってよかったね.</p>
-          <p class="" dir="auto"><strong>宝島</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=KXvJtxQNPGE">https://www.youtube.com/watch?v=KXvJtxQNPGE</a></p>
-          <p class="" dir="auto">宝島の入りと言えばこれでしょ！と思ってるが、同感してくれる人が少ない</p>
-          <p class="" dir="auto"><strong>第六の幸福をもたらす宿</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=DMEDIg04P-c">https://www.youtube.com/watch?v=DMEDIg04P-c</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=OuOGPaTTMhA">https://www.youtube.com/watch?v=OuOGPaTTMhA</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=NX3F8nw-4Nk">https://www.youtube.com/watch?v=NX3F8nw-4Nk</a></p>
-          <p class="" dir="auto">自分は演奏してませんでしたが、先輩たちの演奏を何度も聞いていました。</p>
-          <p class="" dir="auto"><strong>祝典のための音楽</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=i4mHGn63SU4">https://www.youtube.com/watch?v=i4mHGn63SU4</a></p>
-          <p class="" dir="auto"><strong>海の男たちの歌</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=d1LULUKmw4Y">https://www.youtube.com/watch?v=d1LULUKmw4Y</a></p>
-          <p class="" dir="auto">鍵盤系を主に担当しました. ホエールボイスも担当しました.</p>
-          <p class="" dir="auto"><strong>マゼランの未知なる大陸の挑戦</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=cTjeE0GP3cM">https://www.youtube.com/watch?v=cTjeE0GP3cM</a></p>
-          <p class="" dir="auto"><strong>オリエント・急行</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=2ZFisfWMaDY">https://www.youtube.com/watch?v=2ZFisfWMaDY</a></p>
-          <p class="" dir="auto">トレインホイッスルを担当しました. あとはティンパニーも.</p>
-          <p class="" dir="auto"><strong>スクーティン・オン・ハードロック</strong></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=HoOfl30-XaY">https://www.youtube.com/watch?v=HoOfl30-XaY</a></p>
-          <p class="" dir="auto">吹奏楽部時代最後のコンクールで、鍵盤を担当しました。</p>
-          <p class="" dir="auto"></p>
-          <p class="" dir="auto">(現役の時、オーメンズ・オブ・ラブやらなかったな、、、）</p>
+          <p dir="auto"><strong>もののけ姫セレクション</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=k_KxdbONBnM">https://www.youtube.com/watch?v=k_KxdbONBnM</a></p>
+          <p dir="auto">グロッケンを担当しました.</p>
+          <p dir="auto"><strong>サンバフィエスタ </strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=jzjnLkR2qYE">https://www.youtube.com/watch?v=jzjnLkR2qYE</a></p>
+          <p dir="auto">中学1年の冬の時にティコティコの鍵盤を託されました.</p>
+          <p dir="auto">この時ぐらいから、この部の鍵盤隊の実権を握ろうと思いました.</p>
+          <p dir="auto"><strong>Over the SEA</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=R2xE82Hgo84">https://www.youtube.com/watch?v=R2xE82Hgo84</a></p>
+          <p dir="auto">入部したての生徒向けの曲として演奏したし、マーチング楽器を使った曲としても思い出深い.</p>
+          <p dir="auto"><strong>情熱大陸</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=iHtSMS_RZk0">https://www.youtube.com/watch?v=iHtSMS_RZk0</a></p>
+          <p dir="auto"><strong>テキーラ</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=V4kE6IGDQx0">https://www.youtube.com/watch?v=V4kE6IGDQx0</a></p>
+          <p dir="auto"><strong>負けないで</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=C5ZcLL00_Ic">https://www.youtube.com/watch?v=C5ZcLL00_Ic</a></p>
+          <p dir="auto"><strong>学園天国</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=3sdj7DTp2gg">https://www.youtube.com/watch?v=3sdj7DTp2gg</a></p>
+          <p dir="auto"><strong>Soaring!</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=tvnEKeuqt9A">https://www.youtube.com/watch?v=tvnEKeuqt9A</a></p>
+          <p dir="auto">サッシン担当してる隣で鍵盤いいなーと見てた思い出.</p>
+          <p dir="auto"><strong>薔薇の謝肉祭</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=7AA1HccfTik">https://www.youtube.com/watch?v=7AA1HccfTik</a></p>
+          <p dir="auto">ティンパニーを担当してた記憶があります.</p>
+          <p dir="auto"><strong>アパラチアン序曲</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=2IYDnufC9Vc">https://www.youtube.com/watch?v=2IYDnufC9Vc</a></p>
+          <p dir="auto">ティンパニーをしてたような…</p>
+          <p dir="auto"><strong>銀河鉄道999</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=XxrSa4HiJMY">https://www.youtube.com/watch?v=XxrSa4HiJMY</a></p>
+          <p dir="auto">この曲で初めてドラムを任せてもらいました。</p>
+          <p dir="auto"><strong>Let’s Swing!!</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=pKFXFu8st9">https://www.youtube.com/watch?v=pKFXFu8st9</a></p>
+          <p dir="auto">この曲は毎年1回は弾いてた覚えがありますが、元となるスウィングガールズの映画は見てないな…</p>
+          <p dir="auto"><strong>センチュリア</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=9AWS8IcJPvE">https://www.youtube.com/watch?v=9AWS8IcJPvE</a></p>
+          <p dir="auto"><strong>日本愛唱歌集</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=NdV7V4BI51A">https://www.youtube.com/watch?v=NdV7V4BI51A</a></p>
+          <p dir="auto">老人ホームで演奏する際、ほぼ毎回演奏しました。</p>
+          <p dir="auto"><strong>ウィーアー</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=I8vAKt3Dfzk">https://www.youtube.com/watch?v=I8vAKt3Dfzk</a></p>
+          <p dir="auto">16年前から残ってる音源. 頭から良いですよね.</p>
+          <p dir="auto"><strong>ありがとう</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=Oa8dPF-CZJQ">https://www.youtube.com/watch?v=Oa8dPF-CZJQ</a></p>
+          <p dir="auto">卒業式で中学・高校それぞれの卒業式で(多分)10回は演奏したので、自分の卒業式の時に聴いても感極まることはなかった.</p>
+          <p dir="auto"><strong>風の舞</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=pmO9oeiRYI8">https://www.youtube.com/watch?v=pmO9oeiRYI8</a></p>
+          <p dir="auto">クラベスとシンバル系だったかな…</p>
+          <p dir="auto"><strong>花回廊-風龍</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=extynB1LIjQ">https://www.youtube.com/watch?v=extynB1LIjQ</a></p>
+          <p dir="auto">部費でマリンバを買わせて頂き、初めて4本マレットで演奏した曲です.</p>
+          <p dir="auto"><strong>アヴェ・マリア</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=BfBPEXp0l20">https://www.youtube.com/watch?v=BfBPEXp0l20</a></p>
+          <p dir="auto"><strong>コパカバーナ</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=INSzndf1kEA">https://www.youtube.com/watch?v=INSzndf1kEA</a></p>
+          <p dir="auto"><strong>カルメン・ファンタジー</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=sx7s46ICFSw">https://www.youtube.com/watch?v=sx7s46ICFSw</a></p>
+          <p dir="auto">シロフォンソロを担当しました。</p>
+          <p dir="auto"><strong>Burn/DeepPurple</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=3JqLoqMokeM">https://www.youtube.com/watch?v=3JqLoqMokeM</a></p>
+          <p dir="auto">ドラムで暴れさせてもらいました</p>
+          <p dir="auto"><strong>ルパン三世のテーマ’80</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=wZfkUkbsfaQ">https://www.youtube.com/watch?v=wZfkUkbsfaQ</a></p>
+          <p dir="auto">Vibraphoneを担当しました。演奏会の尺の都合でまさかの中盤のソロがスキップに。Aメロ2回目にアドリブソロを振ってもらったが、全然音が響かず受けが良くなかった苦い思い出がある（その時はBメロを男前に熱唱する部員がいたのでそれはそれでよかったのだが）</p>
+          <p dir="auto">→ その時のソロの動きは最近別の演奏会でのソロの土台になってる. 役に立ってよかったね.</p>
+          <p dir="auto"><strong>宝島</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=KXvJtxQNPGE">https://www.youtube.com/watch?v=KXvJtxQNPGE</a></p>
+          <p dir="auto">宝島の入りと言えばこれでしょ！と思ってるが、同感してくれる人が少ない</p>
+          <p dir="auto"><strong>第六の幸福をもたらす宿</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=DMEDIg04P-c">https://www.youtube.com/watch?v=DMEDIg04P-c</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=OuOGPaTTMhA">https://www.youtube.com/watch?v=OuOGPaTTMhA</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=NX3F8nw-4Nk">https://www.youtube.com/watch?v=NX3F8nw-4Nk</a></p>
+          <p dir="auto">自分は演奏してませんでしたが、先輩たちの演奏を何度も聞いていました。</p>
+          <p dir="auto"><strong>祝典のための音楽</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=i4mHGn63SU4">https://www.youtube.com/watch?v=i4mHGn63SU4</a></p>
+          <p dir="auto"><strong>海の男たちの歌</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=d1LULUKmw4Y">https://www.youtube.com/watch?v=d1LULUKmw4Y</a></p>
+          <p dir="auto">鍵盤系を主に担当しました. ホエールボイスも担当しました.</p>
+          <p dir="auto"><strong>マゼランの未知なる大陸の挑戦</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=cTjeE0GP3cM">https://www.youtube.com/watch?v=cTjeE0GP3cM</a></p>
+          <p dir="auto"><strong>オリエント・急行</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=2ZFisfWMaDY">https://www.youtube.com/watch?v=2ZFisfWMaDY</a></p>
+          <p dir="auto">トレインホイッスルを担当しました. あとはティンパニーも.</p>
+          <p dir="auto"><strong>スクーティン・オン・ハードロック</strong></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=HoOfl30-XaY">https://www.youtube.com/watch?v=HoOfl30-XaY</a></p>
+          <p dir="auto">吹奏楽部時代最後のコンクールで、鍵盤を担当しました。</p>
+          <p dir="auto"></p>
+          <p dir="auto">(現役の時、オーメンズ・オブ・ラブやらなかったな、、、）</p>
         </div>
       </details>
-      <details class="" dir="auto">
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">2016～2018年 (@<a href="https://www.stb.tsukuba.ac.jp/~utsb/">筑波大学吹奏楽団</a>)</h2>
         </summary>
@@ -1026,37 +276,37 @@ https://hcomusic.com/?pid=7657105</div>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/hoshiSora1101/status/1070966498171080704">投稿をXで表示</a></blockquote>
           </figure>
-          <h3 class="" dir="auto">その他思い出深い曲</h3>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=IH1DZKrKE-s">ジェラート・コン・カフェ</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=Vi8GiD_4ikM">乱世の狂歌</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=QakGr-ry2T8">キャラバンの到着</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=6luhprcmoo4">ディスコキット</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=tw6BlPVDPaI">Some Skunk Funk</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=mmBVIaM-lkI">Move on</a></p>
-          <p class="" dir="auto">ほぼ全てのドラムを担当させて頂きました。</p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=pSrO6f_VJhU">Piano Jack 風雅</a></p>
-          <p class="" dir="auto">団内の内輪コンサートで、カホンを担当しました。団内の合宿中にこの曲をピアノを弾く後輩に合わせてドラムで即興セッションしたことがきっかけです。</p>
-          <h3 class="" dir="auto">ランチタイムコンサート</h3>
+          <h3 dir="auto">その他思い出深い曲</h3>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=IH1DZKrKE-s">ジェラート・コン・カフェ</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=Vi8GiD_4ikM">乱世の狂歌</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=QakGr-ry2T8">キャラバンの到着</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=6luhprcmoo4">ディスコキット</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=tw6BlPVDPaI">Some Skunk Funk</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=mmBVIaM-lkI">Move on</a></p>
+          <p dir="auto">ほぼ全てのドラムを担当させて頂きました。</p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=pSrO6f_VJhU">Piano Jack 風雅</a></p>
+          <p dir="auto">団内の内輪コンサートで、カホンを担当しました。団内の合宿中にこの曲をピアノを弾く後輩に合わせてドラムで即興セッションしたことがきっかけです。</p>
+          <h3 dir="auto">ランチタイムコンサート</h3>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/d16srjVgAk0" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">※ 私が入学するよりも前の時の動画です</p>
+          <p dir="auto">※ 私が入学するよりも前の時の動画です</p>
         </div>
       </details>
-      <details class="" dir="auto">
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">2016～2020年 (@<a href="https://tsukubaperc.com/">打楽器アンサンブル 筑打!</a>)</h2>
         </summary>
         <div class="indented">
-          <p class="" dir="auto"><strong>Into the air</strong></p>
+          <p dir="auto"><strong>Into the air</strong></p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/tsukuba_perc/status/1066324575821062144">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto"><strong>神々のかけら</strong></p>
+          <p dir="auto"><strong>神々のかけら</strong></p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/tsukuba_perc/status/1231181854272679937">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto"><strong>キッチンビート</strong></p>
+          <p dir="auto"><strong>キッチンビート</strong></p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/tsukuba_perc/status/1064872371922755585">投稿をXで表示</a></blockquote>
           </figure>
@@ -1074,45 +324,45 @@ https://hcomusic.com/?pid=7657105</div>
           </figure>
         </div>
       </details>
-      <details class="" dir="auto">
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">2019年 (@<a href="https://x.com/RingoChanBand">りんごちゃんバンド</a>)</h2>
         </summary>
         <div class="indented">
-          <p class="" dir="auto">シャルルとDon’t say lazyをドラムで担当しました。</p>
+          <p dir="auto">シャルルとDon’t say lazyをドラムで担当しました。</p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/mhmd_oilmagnate/status/1191198470989742080">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto">正式の団体名は「<strong>半分</strong>、<strong>留年</strong>。」です。</p>
+          <p dir="auto">正式の団体名は「<strong>半分</strong>、<strong>留年</strong>。」です。</p>
         </div>
       </details>
-      <details class="" dir="auto">
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">2025年～ (@<a href="https://x.com/dasoudan">東京打奏団</a>)</h2>
         </summary>
         <div class="indented">
-          <p class="" dir="auto"><strong>名探偵コナン</strong></p>
+          <p dir="auto"><strong>名探偵コナン</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/ZgnBSMP52kU" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">サムネを頂きました (やったね)</p>
-          <p class="" dir="auto"><strong>Smoke on the Water</strong></p>
+          <p dir="auto">サムネを頂きました (やったね)</p>
+          <p dir="auto"><strong>Smoke on the Water</strong></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/8X5EdG45k9U" title="YouTube video player"></iframe></div>
           </figure>
-          <p class="" dir="auto">???「リムショットがめちゃくちゃあったね」<br/>ハイハットが低すぎて左手の可動域がバグってたんです</p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=wTReektb6Ds">Summer</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=NTpKAMOfBkk">Paradise Has No Border</a></p>
-          <p class="" dir="auto"><a href="https://www.youtube.com/watch?v=RnydIjeXfAw">アンダー・ザ・シー</a></p>
+          <p dir="auto">???「リムショットがめちゃくちゃあったね」<br/>ハイハットが低すぎて左手の可動域がバグってたんです</p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=wTReektb6Ds">Summer</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=NTpKAMOfBkk">Paradise Has No Border</a></p>
+          <p dir="auto"><a href="https://www.youtube.com/watch?v=RnydIjeXfAw">アンダー・ザ・シー</a></p>
         </div>
       </details>
-      <details class="" dir="auto">
+      <details dir="auto">
         <summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">
           <h2 style="display:inline-block">その他 (音ゲーなど)</h2>
         </summary>
         <div class="indented">
-          <h3 class="" dir="auto">太鼓の達人</h3>
-          <p class="" dir="auto"></p>
+          <h3 dir="auto">太鼓の達人</h3>
+          <p dir="auto"></p>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/6GXrXnvPrvw" title="YouTube video player"></iframe></div>
           </figure>
@@ -1125,13 +375,13 @@ https://hcomusic.com/?pid=7657105</div>
           <figure dir="ltr">
             <div class="youtube-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/G8WH14V02IM" title="YouTube video player"></iframe></div>
           </figure>
-          <h3 class="" dir="auto">リズム天国 ミラクルスターズ ドラムレッスン</h3>
-          <p class="" dir="auto">あっちの世界 97.9点</p>
+          <h3 dir="auto">リズム天国 ミラクルスターズ ドラムレッスン</h3>
+          <p dir="auto">あっちの世界 97.9点</p>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/hoshiSora1101/status/2119375710171398468">投稿をXで表示</a></blockquote>
           </figure>
-          <p class="" dir="auto">これ以上はむり…</p>
-          <h3 class="" dir="auto">Musescoreでの打ち込み</h3>
+          <p dir="auto">これ以上はむり…</p>
+          <h3 dir="auto">Musescoreでの打ち込み</h3>
           <figure dir="ltr">
             <blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="https://x.com/hoshiSora1101/status/963037568597082112">投稿をXで表示</a></blockquote>
           </figure>
@@ -1140,14 +390,15 @@ https://hcomusic.com/?pid=7657105</div>
           </figure>
         </div>
       </details>
-      <p class="" dir="auto"></p>
-      <p class="" dir="auto"></p>
-      <p class="" dir="auto"></p>
-      <p class="" dir="auto"></p>
-      <p class="" dir="auto"></p>
+</div>
+            </article>
+        </div>
     </div>
-  </article>
-  <span class="sans" style="font-size:14px;padding-top:2em"></span>
-  <script async_="True" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
+</div>
+<div data-index-footer></div>
+</main>
+<p id="pagetop"><a href="#">TOP</a></p>
+<script src="footer.js"></script>
+<script async_="True" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
 </body>
 </html>
